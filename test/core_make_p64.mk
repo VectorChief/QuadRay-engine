@@ -35,6 +35,9 @@ LIB_LIST =                                  \
 
 build: build_p9 build_le build_be
 
+build_le: build_p8
+build_be: build_p7
+
 strip:
 	powerpc64le-linux-gnu-strip core_test.p64???L*
 	powerpc64-linux-gnu-strip core_test.p64???B*
@@ -43,8 +46,10 @@ clean:
 	rm core_test.p64*
 
 
+# Use RT_P64=10 for POWER10 fp128 extra ops, along with -mcpu=power10, use LpX
 # using -mcpu=power8 for power9 targets is a workaround for QEMU 6.2.0 bug
 # https://bugs.launchpad.net/ubuntu/+source/qemu/+bug/2011832
+
 
 build_p9: core_test_p64_32Lp9 core_test_p64_64Lp9 \
           core_test_p64f32Lp9 core_test_p64f64Lp9
@@ -82,7 +87,7 @@ core_test_p64f64Lp9:
         ${INC_PATH} ${SRC_LIST} ${LIB_PATH} ${LIB_LIST} -o core_test.p64f64Lp9
 
 
-build_le: core_test_p64_32Lp8 core_test_p64_64Lp8 \
+build_p8: core_test_p64_32Lp8 core_test_p64_64Lp8 \
           core_test_p64f32Lp8 core_test_p64f64Lp8
 
 core_test_p64_32Lp8:
@@ -118,7 +123,7 @@ core_test_p64f64Lp8:
         ${INC_PATH} ${SRC_LIST} ${LIB_PATH} ${LIB_LIST} -o core_test.p64f64Lp8
 
 
-build_be: core_test_p64_32Bp7 core_test_p64_64Bp7 \
+build_p7: core_test_p64_32Bp7 core_test_p64_64Bp7 \
           core_test_p64f32Bp7 core_test_p64f64Bp7
 
 core_test_p64_32Bp7:

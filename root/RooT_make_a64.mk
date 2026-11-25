@@ -223,7 +223,7 @@ RooT.a64f64sve:
 # make -f RooT_make_a64.mk
 # ./RooT.a64f32 (on AArch64 host or QEMU system mode)
 # ./RooT.a64f32sve (on AArch64 host with SVE or QEMU system mode)
-# (has been tested on Raspberry Pi 3 target host system with Devuan/openSUSE)
+# (tested on Raspberry Pi 3 target host system with Devuan/openSUSE)
 # (SIMD and CORE tests pass in QEMU linux-user mode, check test subfolder)
 
 # Clang native build works too (takes much longer prior to 3.8):

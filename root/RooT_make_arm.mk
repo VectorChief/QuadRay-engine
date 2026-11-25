@@ -130,7 +130,7 @@ RooT.arm_rpi3:
 # Compiling/running RooT demo:
 # make -f RooT_make_arm.mk
 # ./RooT.arm_v1 (on ARMv7 host or QEMU system mode)
-# (has been tested on Raspberry Pi 2/3 target host system with Raspbian/Ubuntu)
+# (tested on Raspberry Pi 2/3 target host system with Raspbian/Ubuntu)
 # (SIMD and CORE tests pass in QEMU linux-user mode, check test subfolder)
 
 # Clang native build works too (takes much longer prior to 3.8):
